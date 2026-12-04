@@ -14,4 +14,4 @@ EXPOSE 8080
 # Render sets PORT to the port it expects the container to bind; Spring Boot also
 # reads it via application.properties server.port=${PORT:8080}, but passing it
 # explicitly as a JVM system property is belt-and-suspenders.
-CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
+CMD ["sh", "-c", "java -XX:MaxRAMPercentage=70.0 -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
